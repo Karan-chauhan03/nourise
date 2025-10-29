@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nourishé | Eat Well, Glow Naturally</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+
+:root {
+  --rose: #b05a7c;           /* deeper, muted rose */
+  --rose-dark: #8a3f57;      /* darker rose for accents */
+  --rose-accent: #c47695;    /* soft highlight for contrast */
+  --gold: #b8924f;           /* muted, elegant gold */
+  --purple-dark: #0a0410;    /* very dark purple, almost black */
+  --purple-light: #1b1025;   /* deep purple for gradients */
+  --highlight-black: #030203; /* almost pure black */
+  --text: #f5f2f4;           /* soft off-white for text */
+  --muted: #927b87;          /* muted text color */
+  --shadow: 0 10px 35px rgba(237, 152, 152, 0.7); /* deeper shadow */
+  --gradient-accent: linear-gradient(90deg, #d03868, #6b1c3c, #9f6f1c); /* elegant gradient */
+  --outline: #2e1a33;        /* darker purple outline for text/logos */
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #d03868, #6b1c3c, #9f6f1c);
+  background-clip: text;
+  -webkit-background-clip: text; /* for Chrome, Safari, Edge */
+  color: transparent;
+  -webkit-text-fill-color: transparent; /* ensures gradient shows inside text */
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.3); /* soft outline */
+}
+
+
+
+
+/* Typography refinements for luxury feel */
+.elegant-font {
+  font-family: "Georgia", "Times New Roman", serif;
+  letter-spacing: 0.12em;
+  color: #a7782e;
+  text-shadow: 0 0 6px rgba(167,120,46,0.06);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #1c0e28 0%, #2e1a33 100%); /* darker purple gradient */
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x: hidden;
+}
+
+/* Hero Section (luxury layout) */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px 80px;
+  color:#f8f3f6; /* lighten hero text to contrast darker background */
+  background: radial-gradient(circle at top left, rgba(100,60,120,0.6), rgba(46,26,51,0.85)); /* dark purple overlay */
+  z-index: 1;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(202,165,95,0.06), transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+}
+
+
+/* Sakura Background (subtle) */
+.sakura-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(230,200,180,0.06), transparent 40%);
+}
+.petal {
+  position: absolute;
+  top: -10vh;
+  width: 14px;
+  height: 18px;
+  background: linear-gradient(120deg, var(--rose) 0%, var(--rose-accent) 80%);
+  border-radius: 8px 8px 12px 12px;
+  opacity: 0.9;
+  transform-origin: center;
+  filter: drop-shadow(0 6px 8px rgba(255, 182, 193, 0.12));
+}
+@keyframes fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  100% { transform: translate3d(15vw, 120vh, 0) rotate(360deg); }
+}
+.petal:nth-child(odd) { animation: fall 14s linear infinite; }
+.petal:nth-child(even) { animation: fall 17s linear infinite; }
+
+/* Hero Section (luxury layout) */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px 80px;
+  color: #2b2b2b;
+  background: radial-gradient(circle at top left,      rgba(175, 29, 186, 0.6), rgba(180, 183, 165, 0.85));
+  z-index: 1;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(202,165,95,0.06), transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+}
+
+/* Logo container keeps first-logo design but scaled to luxury size */
+.logo-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  z-index: 2;
+}
+.ring-glow {
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  border: 2px solid #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+  box-shadow: 0 6px 30px rgba(202,165,95,0.12), inset 0 0 8px rgba(255,235,180,0.12);
+  background: radial-gradient(circle, rgba(255,245,230,0.6), rgba(255,250,246,0.15));
+}
+.ring-glow .elegant-text {
+  position: absolute;
+  top: 10%;
+  font-size: 0.75rem;
+  color: #a7782e;
+}
+
+/* Lotus SVG styling (from first code) */
+.lotus-svg { width: 56px; height: 56px; filter: drop-shadow(0 6px 12px rgba(170,120,45,0.12)); }
+.lotus-svg path { opacity: 0.95; }
+
+/* Floating decorations (keep all images from first file) */
+.float-img {
+  position: absolute;
+  opacity: 0.08;
+  filter: brightness(1.05); /* removed blur */
+  transition: opacity 1s ease, transform 0.8s ease;
+  z-index: 0;
+}
+
+
+.hero {
+  position: relative;
+  min-height: 70vh; /* keeps header tall enough on all screens */
+  max-height: 90vh; /* prevents it from stretching too much */
+  overflow: hidden; /* stops inner image from leaking out */
+}
+
+.float-img.decoration1 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; /* makes sure it fills hero area proportionally */ z-index: 0; opacity: 0.2; /* adjust as you like */ } .hero:hover .float-img { opacity: 0.59; }
+
+.hero h1 {
+  font-size: 73px; /* responsive text size */
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: capitalize;
+  background: linear-gradient(90deg, #d03868, #6b1c3c, #9f6f1c);
+  background-clip: text;
+  -webkit-background-clip: text; /* Chrome, Safari, Edge */
+  color: transparent;
+  -webkit-text-fill-color: transparent; /* ensures gradient is visible */
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.4);
+  text-align: center;
+  text-shadow: 0 0 20px rgba(255, 200, 220, 0.2);
+  transition: all 0.6s ease;
+  z-index: 1;
+  line-height: 1.2;
+  padding: 0 10px;
+}
+
+.hero h1:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+
+ .hero h1:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}   
+ 
+.hero p { font-size: 18px; margin: 10px 0 28px; font-family: "Inter", sans-serif; color: #e9e2e4; }
+.cta { background: linear-gradient(90deg,#b5637d,#d885a3); color: white; padding: 12px 30px; border-radius: 40px; text-decoration: none; font-weight: 600; font-family: "Inter", sans-serif; box-shadow: 0 8px 24px rgba(181,99,125,0.12); z-index: 2; }
+.cta:hover { transform: translateY(-3px); }
+
+/* Main Container */
+.container { max-width: 980px; margin: 60px auto; padding: 20px; position: relative; z-index: 2; }
+
+/* Blog / Product Cards (same functionality but lighter shadows) */
+.blog { background: white; border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 46px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.blog:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(0,0,0,0.08); }
+.blog img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover; /* ensures proper cropping, no stretching */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  filter: none; /* remove any soft filters */
+  transition: transform .4s ease;
+}
+
+.blog:hover img {
+  transform: scale(1.02);
+}
+
+
+.blog-body { padding: 28px; }
+.blog-body h2 { color: #b5637d; font-size: 24px; margin-bottom: 10px; }
+.blog-body p { line-height: 1.7; font-size: 16px; font-family: "Inter", sans-serif; color: #4b4044; }
+
+/* Related Posts */
+.related { border-top: 1px solid rgba(0,0,0,0.04); padding-top: 28px; margin-top: 40px; }
+.related h3 { color: #b5637d; font-family: "Playfair Display", serif; font-size: 20px; margin-bottom: 14px; }
+.related-list { display: flex; flex-wrap: wrap; gap: 16px; }
+.related-item { width: 200px; cursor: pointer; text-align: left; border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); overflow: hidden; transition: all .3s ease; background: #fff; }
+.related-item:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
+.related-item img { width: 100%; height: 120px; object-fit: cover; filter: brightness(0.95); }
+.related-item span { display: block; padding: 10px; font-weight: 500; font-family: "Inter", sans-serif; color: #4b4044; }
+
+/* Admin Panel (kept intact but styled lighter) */
+.admin-panel { position: fixed; right: 25px; bottom: 25px; width: 420px; background: white; border-radius: 12px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08); padding: 18px; display: none; z-index: 999; color: var(--text); }
+.admin-panel.show { display: block; }
+.admin-panel h3 { margin: 0 0 12px; color: #b5637d; }
+.admin-panel label { font-size: 13px; color: var(--muted); display: block; margin-top: 8px; }
+.admin-panel input, .admin-panel textarea, .admin-panel select { width: 100%; padding: 8px; margin-top: 6px; border-radius: 8px; border: 1px solid #e7e1df; font-size: 14px; font-family: "Inter", sans-serif; background: #fff; color:#000; }
+.admin-actions { display: flex; gap: 10px; margin-top: 12px; }
+.admin-actions button { flex: 1; background: linear-gradient(90deg,#b5637d,#d885a3); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+.admin-actions button:hover { transform: translateY(-2px); }
+
+/* Edit Button */
+.edit-btn { position: fixed; bottom: 25px; left: 25px; background: linear-gradient(90deg,#b5637d,#d885a3); color: white; padding: 12px 22px; border: none; border-radius: 50px; font-weight: 600; font-family: "Inter", sans-serif; box-shadow: 0 8px 20px rgba(181,99,125,0.12); cursor: pointer; display: none; transition: all .3s ease; }
+.edit-btn:hover { transform: translateY(-3px); }
+
+footer {
+  padding: 48px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(40, 25, 50, 0.9) 0%, rgba(30, 20, 40, 0.95) 100%);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 4px 20px rgba(255, 215, 0, 0.05);
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #caa55f, transparent);
+  opacity: 0.8;
+}
+
+footer p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  color: #e4d9dc;
+  opacity: 0.9;
+}
+
+footer .social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+footer a.social-icon {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15), inset 0 0 6px rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+/* Pinterest Icon — exact logo version */
+footer a.pinterest {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #E60023; /* Pinterest official red */
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+footer a.pinterest:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+footer a.pinterest svg {
+  width: 22px;
+  height: 22px;
+  fill: white;
+}
+
+
+/* YouTube icon */
+/* YouTube Icon — exact logo style */
+footer a.youtube {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #FF0000; /* official YouTube red */
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+footer a.youtube:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+footer a.youtube svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+
+/* Gold ring hover glow */
+footer a.social-icon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(202, 165, 95, 0);
+  transition: all 0.4s ease;
+}
+
+footer a.social-icon:hover::after {
+  border-color: rgba(202, 165, 95, 0.9);
+  box-shadow: 0 0 14px rgba(202, 165, 95, 0.4);
+}
+
+/* Hover motion */
+footer a.social-icon:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  footer {
+    padding: 36px 16px;
+  }
+  footer p {
+    font-size: 13px;
+  }
+  footer a.social-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .logo-wrap { width: 72px; height: 72px; }
+  .lotus-svg { width: 44px; height: 44px; }
+  .hero h1 { font-size: 34px; }
+  .float-img.necklace { width: 120px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sakura-wrap" id="sakura"></div>
+
+<section class="hero">
+  <!-- Logo Container: using the lotus/logo design from the first file, sized for the luxury theme -->
+  <div class="logo-wrap">
+    <div class="ring-glow">
+      <div class="elegant-text elegant-font">Nourishé</div>
+
+      <!-- Lotus SVG (taken and adapted from the first code for the leaf/lotus look) -->
+      <svg class="lotus-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nourishé logo">
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#E6C200;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#A38B00;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <path d="M50 85 C 40 50, 60 50, 50 85 Z" fill="url(#goldGradient)" />
+        <path d="M50 85 C 35 30, 65 30, 50 85 Z" fill="url(#goldGradient)" class="opacity-80" style="transform: rotate(-15deg); transform-origin:50% 85%;" />
+        <path d="M50 85 C 35 30, 65 30, 50 85 Z" fill="url(#goldGradient)" class="opacity-80" style="transform: rotate(15deg); transform-origin:50% 85%;" />
+        <path d="M50 85 C 20 50, 80 50, 50 85 Z" fill="url(#goldGradient)" class="opacity-60" style="transform: rotate(-35deg); transform-origin:50% 85%;" />
+        <path d="M50 85 C 20 50, 80 50, 50 85 Z" fill="url(#goldGradient)" class="opacity-60" style="transform: rotate(35deg); transform-origin:50% 85%;" />
+      </svg>
+    </div>
+  </div>
+
+  <h1 class="gradient-text">Nourishé</h1>
+  <p>Eat well. Feel balanced. Glow naturally.</p>
+  <a href="#" class="cta">Discover More</a>
+
+  <!-- Keep all floating decorations exactly as in the first file (user requested no removals) -->
+ <img src="models.jpg" alt="Floating Decoration1" class="float-img decoration1">
+
+
+</section>
+
+<div class="container">
+  <div id="blog-container"></div>
+  <div class="related">
+    <h3>Related Posts</h3>
+    <div id="related-list" class="related-list"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Nourishé | Eat Well, Glow Naturally</p>
+  <div class="social-links">
+   <a href="https://pin.it/7yOnj0evt" target="_blank" aria-label="Pinterest" class="social-icon pinterest">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 0C5.372 0 0 5.373 0 12c0 5.07 3.163 9.395 7.634 11.06-.105-.94-.2-2.38.042-3.41.218-.93 1.404-5.935 1.404-5.935s-.36-.718-.36-1.78c0-1.667.966-2.91 2.167-2.91 1.022 0 1.514.767 1.514 1.684 0 1.025-.653 2.559-.99 3.983-.284 1.19.603 2.16 1.786 2.16 2.143 0 3.59-2.257 3.59-5.51 0-2.876-2.067-4.886-5.02-4.886-3.423 0-5.42 2.562-5.42 5.21 0 1.034.396 2.144.89 2.744.098.12.112.225.083.346-.09.38-.292 1.19-.33 1.356-.05.21-.162.255-.375.155-1.39-.648-2.256-2.657-2.256-4.28 0-3.482 2.527-6.68 7.29-6.68 3.834 0 6.81 2.725 6.81 6.368 0 3.81-2.402 6.888-5.74 6.888-1.12 0-2.176-.582-2.536-1.27 0 0-.6 2.28-.73 2.83-.22.818-.67 1.635-1.08 2.27C9.083 23.912 10.51 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+  </svg>
+</a>
+
+    <a href="https://www.youtube.com/@oorbitt-y1w" target="_blank" aria-label="YouTube" class="social-icon youtube">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M23.498 6.186a2.974 2.974 0 0 0-2.094-2.106C19.626 3.5 12 3.5 12 3.5s-7.626 0-9.404.58A2.974 2.974 0 0 0 .502 6.186C0 7.964 0 12 0 12s0 4.036.502 5.814a2.974 2.974 0 0 0 2.094 2.106C4.374 20.5 12 20.5 12 20.5s7.626 0 9.404-.58a2.974 2.974 0 0 0 2.094-2.106C24 16.036 24 12 24 12s0-4.036-.502-5.814zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+  </svg>
+</a>
+
+</footer>
+
+<button class="edit-btn" id="edit-btn">Edit Blogs</button>
+<div class="admin-panel" id="admin-panel">
+  <h3>Edit Blog</h3>
+  <label>Select Blog</label>
+  <select id="blog-select"></select>
+  <label>Title</label>
+  <input id="title" type="text">
+  <label>Image URL</label>
+  <input id="image" type="text">
+  <label>Body</label>
+  <textarea id="body" rows="6"></textarea>
+  <div class="admin-actions">
+    <button id="save">Save</button>
+    <button id="reset">Reset</button>
+    <button id="close">Close</button>
+  </div>
+</div>
+
+<script>
+// Sakura petals (same behavior as original files)
+const sakuraWrap = document.getElementById('sakura');
+for (let i = 0; i < 25; i++) {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDelay = (Math.random() * 5) + 's';
+  petal.style.animationDuration = (12 + Math.random() * 10) + 's';
+  petal.style.opacity = Math.random() * 0.6 + 0.3;
+  sakuraWrap.appendChild(petal);
+}
+
+// Blog data and admin logic preserved exactly (from your originals)
+const defaultBlogs = [
+  {id:'b1',title:'Berry Glow Smoothie Bowl',image:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c',body:`<p>A blend of berries and almond milk that nourishes your skin from within.</p>`},
+  {id:'b2',title:'Golden Oat Breakfast',image:'https://images.unsplash.com/photo-1601924582975-43bfc11f85ab',body:`<p>Comforting oats with turmeric and honey for a golden morning glow.</p>`},
+  {id:'b3',title:'Hydration Habits for Radiant Skin',image:'https://images.unsplash.com/photo-1506126613408-eca07ce68773',body:`<p>Learn simple ways to stay hydrated for naturally luminous skin.</p>`}
+];
+
+let blogs = JSON.parse(localStorage.getItem('blogs')) || defaultBlogs;
+let currentBlog = 0;
+
+const blogContainer = document.getElementById('blog-container');
+const relatedList = document.getElementById('related-list');
+const adminPanel = document.getElementById('admin-panel');
+const blogSelect = document.getElementById('blog-select');
+const titleInput = document.getElementById('title');
+const imageInput = document.getElementById('image');
+const bodyInput = document.getElementById('body');
+
+function renderBlog(index){
+  const b = blogs[index];
+  blogContainer.innerHTML = `
+    <div class="blog">
+      <img src="${b.image}" alt="${b.title}">
+      <div class="blog-body">
+      <h2 class="gradient-text">${b.title}</h2>
+       ${b.body}
+      </div>
+    </div>`;
+
+  renderRelated(index);
+  currentBlog = index;
+  titleInput.value = b.title;
+  imageInput.value = b.image;
+  bodyInput.value = b.body;
+  blogSelect.value = b.id;
+}
+
+function renderRelated(currentIndex){
+  relatedList.innerHTML = '';
+  blogs.forEach((b,i)=>{
+    if(i===currentIndex) return;
+    const div = document.createElement('div');
+    div.className='related-item';
+    div.innerHTML=`<img src="${b.image}" alt="${b.title}"><span>${b.title}</span>`;
+    div.onclick=()=>renderBlog(i);
+    relatedList.appendChild(div);
+  });
+}
+
+function populateDropdown(){
+  blogSelect.innerHTML='';
+  blogs.forEach(b=>{
+    const opt=document.createElement('option');
+    opt.value=b.id;
+    opt.textContent=b.title;
+    blogSelect.appendChild(opt);
+  });
+}
+
+document.getElementById('edit-btn').onclick=()=>adminPanel.classList.add('show');
+document.getElementById('close').onclick=()=>adminPanel.classList.remove('show');
+document.getElementById('save').onclick=()=>{
+  blogs[currentBlog].title=titleInput.value;
+  blogs[currentBlog].image=imageInput.value;
+  blogs[currentBlog].body=bodyInput.value;
+  localStorage.setItem('blogs',JSON.stringify(blogs));
+  renderBlog(currentBlog);
+};
+document.getElementById('reset').onclick=()=>{
+  if(confirm('Reset all blogs?')){
+    localStorage.removeItem('blogs');
+    blogs=defaultBlogs;
+    populateDropdown();
+    renderBlog(0);
+  }
+};
+blogSelect.onchange=()=>{
+  const idx=blogs.findIndex(b=>b.id===blogSelect.value);
+  if(idx>=0) renderBlog(idx);
+};
+
+if(new URLSearchParams(window.location.search).get('admin')==='1'){
+  document.getElementById('edit-btn').style.display='block';
+}
+
+populateDropdown();
+renderBlog(0);
+</script>
+</body>
+</html>
